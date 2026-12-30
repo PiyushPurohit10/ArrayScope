@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ArrayScope · Algorithm playground</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header><strong><span>[ ]</span> ArrayScope</strong><small>ALGORITHM LAB</small></header>
+  <main>
+    <h1>Trace an array</h1>
+    <p>Change the values, then watch each decision one step at a time.</p>
+    <form id="setup">
+      <label>Algorithm<select id="mode">
+        <option value="kadane">Maximum subarray</option>
+        <option value="binary">Binary search</option>
+        <option value="squares">Sorted squares</option>
+      </select></label>
+      <label class="grow">Input array<input id="values" required autocomplete="off"></label>
+      <label id="targetBox" hidden>Target<input id="target" value="9" type="number" min="-999" max="999"></label>
+      <button class="primary">Load trace</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <section>
+      <div class="line"><h2 id="name"></h2><code id="cost"></code></div>
+      <div id="board"></div>
+      <div id="metrics"></div>
+      <p id="note" aria-live="polite"></p>
+      <div class="line"><input id="timeline" type="range" min="0" value="0" aria-label="Step"><output id="counter"></output></div>
+      <div class="controls">
+        <button id="reset">Restart</button>
+        <button id="back">← Back</button><button class="primary" id="play">Play</button>
+        <button id="next">Next →</button>
+        <select id="speed" aria-label="Playback speed"><option value="1700">0.5×</option>
+          <option value="850" selected>1×</option><option value="425">2×</option></select>
+      </div>
+    </section>
+    <footer>Use ← and → to step through the trace. Press Space to play or pause.</footer>
+  </main>
+</body>
+</html>
